@@ -16,11 +16,15 @@ export default function Particles({ count = 1000 }) {
     return temp;
   }, [count]);
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
+  const time = useRef(0);
+
+  useFrame((state, delta) => {
+    time.current += delta;
+    const t = time.current;
     mesh.current.rotation.y = t * 0.05;
     mesh.current.rotation.z = t * 0.02;
   });
+
 
   return (
     <points ref={mesh}>

@@ -9,8 +9,11 @@ export default function HeroSphere() {
   const ringRef = useRef<THREE.Mesh>(null!);
   const wireRef = useRef<THREE.Mesh>(null!);
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
+  const time = useRef(0);
+
+  useFrame((state, delta) => {
+    time.current += delta;
+    const t = time.current;
     meshRef.current.rotation.y = t * 0.2;
     meshRef.current.rotation.z = t * 0.1;
     
@@ -20,6 +23,7 @@ export default function HeroSphere() {
     wireRef.current.rotation.y = -t * 0.15;
     wireRef.current.rotation.x = t * 0.1;
   });
+
 
   return (
     <group>
